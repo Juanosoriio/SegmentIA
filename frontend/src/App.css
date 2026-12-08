@@ -1,184 +1,401 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
+/* Estilos de la pantalla de Carga (tarjeta, marca, controles y estados).
+   Se importan desde PaginaCarga.jsx. No se agregan dependencias. */
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+/* Contenedor centrado de la tarjeta. */
+.pagina-carga {
+  width: 100%;
+  max-width: 560px;
 }
 
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+/* Tarjeta principal con borde, sombra y esquinas redondeadas. */
+.tarjeta {
+  background: var(--surface);
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  box-shadow: var(--sombra);
+  padding: 36px;
 }
 
-#center {
+/* Identidad principal: marca + lema. */
+.encabezado {
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+  gap: 2px;
+  margin-bottom: 20px;
 }
 
-#next-steps {
+.marca {
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.5px;
+  color: var(--primario);
+}
+
+.lema {
+  font-size: 13px;
+  color: var(--text-suave);
+}
+
+/* Título y subtítulo. */
+.titulo {
+  font-family: var(--heading);
+  font-size: 30px;
+  line-height: 1.2;
+  margin: 0 0 6px;
+  color: var(--text);
+}
+
+.subtitulo {
+  color: var(--text-suave);
+  margin: 0 0 26px;
+}
+
+/* Barra de acciones de navegación (Segmentos y Predicciones). */
+.barra-acciones {
   display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--borde);
 }
 
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
+/* Formulario: apilado vertical con espacios consistentes. */
+.formulario-carga {
   display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
   gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
 }
 
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
+/* Labels siempre visibles (accesibilidad). */
+.campo label {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
 }
 
-.ticks {
+/* Zona de archivo tipo "drop zone". */
+.zona-archivo {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 26px 18px;
+  border: 2px dashed var(--borde-fuerte);
+  border-radius: 14px;
+  background: var(--zona-bg);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.zona-archivo:hover {
+  border-color: var(--primario);
+  background: var(--zona-bg-hover);
+}
+
+.zona-archivo:focus-within {
+  outline: 3px solid var(--primario);
+  outline-offset: 2px;
+}
+
+.icono-carpeta {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.texto-zona {
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-all;
+  text-align: center;
+}
+
+.texto-zona-secundario {
+  font-size: 13px;
+  color: var(--text-suave);
+}
+
+/* El input real se mantiene accesible pero visualmente oculto. */
+.input-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Select moderno con bordes suaves, hover y focus. */
+.campo select {
+  font: inherit;
+  padding: 12px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--sombra-suave);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.campo select:hover:not(:disabled) {
+  border-color: var(--borde-fuerte);
+}
+
+.campo select:focus-visible {
+  outline: none;
+  border-color: var(--primario);
+  box-shadow: 0 0 0 3px var(--primario-bg);
+}
+
+.campo select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Ayuda breve para k. */
+.ayuda-k {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-suave);
+}
+
+/* Botón principal destacado con hover, foco y estado deshabilitado. */
+.boton-analizar {
+  font: inherit;
+  font-weight: 700;
+  color: var(--primario-texto);
+  background: var(--primario);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 18px;
+  cursor: pointer;
+  box-shadow: var(--sombra-boton);
+  transition: background 0.2s ease, transform 0.05s ease, box-shadow 0.2s ease;
+}
+
+.boton-analizar:hover:not(:disabled) {
+  background: var(--primario-hover);
+  box-shadow: 0 10px 22px rgba(31, 78, 121, 0.35);
+}
+
+.boton-analizar:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.boton-analizar:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.boton-analizar:focus-visible {
+  outline: 3px solid var(--primario);
+  outline-offset: 2px;
+}
+
+/* Contenedor del spinner dentro del botón. */
+.contenedor-cargando {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Spinner CSS (sin dependencias). */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.texto-espera {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-suave);
+  text-align: center;
+}
+
+/* Tarjeta de éxito tipo dashboard. */
+.tarjeta-exito {
+  background: var(--exito-bg);
+  border: 1px solid var(--exito-borde);
+  color: var(--exito-texto);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.tarjeta-exito .titulo-exito {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+
+/* Métricas / KPIs. */
+.metricas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.metrica {
+  background: var(--surface);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: var(--sombra-suave);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.metrica:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra);
+  border-color: var(--borde-fuerte);
+}
+
+.valor-metrica {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.etiqueta-metrica {
+  font-size: 13px;
+  color: var(--text-suave);
+}
+
+/* Tarjeta de error con colores suaves y profesionales. */
+.tarjeta-error {
+  background: var(--error-bg);
+  border: 1px solid var(--error-borde);
+  color: var(--error-texto);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.tarjeta-error .titulo-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.mensaje-error {
+  margin: 0;
+}
+
+/* Tabla de datos (Segmentos y Predicciones). */
+.tabla-datos {
   width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
+.tabla-datos th {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--borde);
+  color: var(--text-suave);
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--zona-bg);
+}
+
+.tabla-datos td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--borde);
+  vertical-align: top;
+}
+
+.tabla-datos tbody tr {
+  transition: background 0.15s ease;
+}
+
+.tabla-datos tbody tr:hover {
+  background: var(--zona-bg-hover);
+}
+
+/* Indicadores de nivel de probabilidad. */
+.nivel {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nivel-alta {
+  color: var(--exito-texto);
+  background: var(--exito-bg);
+}
+
+.nivel-media {
+  color: #7a5b00;
+  background: #fdf3d0;
+}
+
+.nivel-baja {
+  color: var(--error-texto);
+  background: var(--error-bg);
+}
+
+/* Contenedor de gráficas. */
+.contenedor-graficas {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* Responsive: móvil (<=600px), tablet (601-900px) y escritorio. */
+@media (max-width: 600px) {
+  .tarjeta {
+    padding: 24px;
+    border-radius: 16px;
   }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
+  .titulo {
+    font-size: 24px;
   }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+
+  .valor-metrica {
+    font-size: 22px;
+  }
+
+  .metricas {
+    grid-template-columns: 1fr;
+  }
+
+  .ayuda-k {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .tarjeta {
+    padding: 30px;
   }
 }
