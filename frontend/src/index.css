@@ -1,111 +1,74 @@
+/* Estilos base globales de SegmentIA.
+   Paleta profesional, tipografía legible y centrado del contenido. */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --text: #1a2733;
+  --text-suave: #5b6673;
+  --borde: #e1e5ea;
+  --borde-fuerte: #c2c9d2;
+
+  --primario: #1f4e79;
+  --primario-hover: #173a5a;
+  --primario-texto: #ffffff;
+  --primario-bg: rgba(31, 78, 121, 0.22);
+
+  --zona-bg: #f7f9fb;
+  --zona-bg-hover: #eef2f6;
+
+  --exito-bg: #eaf3ee;
+  --exito-borde: #2f6f4f;
+  --exito-texto: #1f5c3f;
+
+  --error-bg: #fbeceb;
+  --error-borde: #b3261e;
+  --error-texto: #8f1d16;
+
+  --grafica-1: #1f4e79;
+  --grafica-2: #2f6f4f;
+
+  --sombra: 0 12px 32px rgba(16, 24, 40, 0.08);
+  --sombra-suave: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --sombra-boton: 0 6px 16px rgba(31, 78, 121, 0.3);
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
+  font: 16px/1.5 var(--sans);
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
 }
 
 body {
   margin: 0;
+  min-height: 100svh;
+  /* Fondo con degradado suave para dar sensación de aplicación moderna. */
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #ffffff 0%, var(--bg) 60%);
 }
 
+/* El contenido se centra vertical y horizontalmente en toda la página. */
 #root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
   box-sizing: border-box;
 }
 
 h1,
 h2 {
   font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+  font-weight: 700;
+  color: var(--text);
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
 p {
   margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }
