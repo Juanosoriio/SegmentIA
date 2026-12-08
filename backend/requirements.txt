@@ -21,3 +21,9 @@ scipy==1.18.1
 six==1.17.0
 threadpoolctl==3.7.0
 tzdata==2026.5
+
+fastapi==0.165.0
+uvicorn==0.55.0
+python-multipart==0.0.34
+pytest==9.2.0
+httpx==0.29.0
